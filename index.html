@@ -21,7 +21,7 @@ nav{display:flex;gap:4px;margin-top:22px;overflow-x:auto}
 nav a{flex:none;color:#bfbfbf;text-decoration:none;padding:12px 16px;border-bottom:3px solid transparent;font-weight:700;font-size:15px}
 nav a[aria-current]{color:#fff;border-color:var(--neon)}
 nav small{font-weight:400;color:#8a8a8a;margin-left:6px}
-.funnel{background:#0a0a0a;color:#fff;padding:26px 0 34px;border-top:1px solid #222}
+.funnel{background:#0a0a0a;color:#fff;padding:26px 0 40px;border-top:1px solid #222}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 @media(max-width:820px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 .frow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;margin:7px 0;font-size:15px}
@@ -35,8 +35,9 @@ nav small{font-weight:400;color:#8a8a8a;margin-left:6px}
 .tracks div{flex:1 1 90px;border:1px solid #333;padding:10px 12px}
 .tracks b{display:block;font-size:24px}.tracks span{color:#bfbfbf;font-size:13px}
 .ftitle{font-weight:700;margin:0 0 12px;font-size:18px}
-main{padding:26px 0 60px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+main.wrap{padding-top:32px;padding-bottom:64px}
+.soonwrap{padding-top:32px;padding-bottom:64px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
 .tools input,.tools select{min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--card);border-radius:0;font-size:16px}
 .tools input[type=search]{flex:1 1 220px}
 .btn{min-height:44px;padding:8px 18px;border:0;background:#0a0a0a;color:#fff;font-weight:700;cursor:pointer}
@@ -131,10 +132,10 @@ dialog h3{margin:0 0 6px;font-size:22px}
   </main>
 </section>
 
-<section id="v-analysis" class="wrap" hidden style="padding:28px 0 60px">
+<section id="v-analysis" class="wrap soonwrap" hidden>
   <div class="soon"><h2>Data analysis is the next build</h2><p>This tab will read the same shared interview records: answers by track, price and volume ranges mentioned, and how many must-ask questions were covered. Keep logging interviews in the tracker and they will feed straight in.</p></div>
 </section>
-<section id="v-heatmap" class="wrap" hidden style="padding:28px 0 60px">
+<section id="v-heatmap" class="wrap soonwrap" hidden>
   <div class="soon"><h2>Sourcing heatmap is coming</h2><p>A world map of venom producers, buyers and regulators, coloured by how many contacts and insights we have per country. The country field on each contact is what it will use.</p></div>
 </section>
 
