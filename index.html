@@ -171,7 +171,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
 
 // Paste your Apps Script web-app URL here (ends with /exec)
-const API='PASTE_APPS_SCRIPT_URL_HERE';
+const API='https://script.google.com/macros/s/AKfycbxEi1N3m1PyiKc8M3mqIWWLenw5iMrFnxykFmBffobz5HQguIIfVNPVnLTv8gvpUw2SvA/exec';
 let db=null,rows=new Map(),busy=new Map(),gen=0;
 
 // --- views
