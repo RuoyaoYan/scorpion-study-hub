@@ -5,7 +5,7 @@ A static page on GitHub Pages. Interview tracking data is stored in a Google She
 ## One-time backend setup (owner)
 
 1. Create a new Google Sheet, e.g. "Scorpion study data".
-2. In the sheet, open **Extensions → Apps Script**. Delete the sample code, paste in `apps-script/Code.gs`, and change `TEAM_KEY` to a team passcode.
+2. In the sheet, open **Extensions → Apps Script**. Delete the sample code, paste in `apps-script/Code.gs`.
 3. **Deploy → New deployment → Select type: Web app**
    - Execute as: **Me**
    - Who has access: **Anyone**
@@ -16,6 +16,6 @@ When you change `Code.gs` later, use **Deploy → Manage deployments → Edit �
 
 ## Using it
 
-Open the GitHub Pages link and enter the team passcode once. The browser remembers it. Changes are saved to the sheet straight away. Other people's changes appear within about 15 seconds.
+Open the GitHub Pages link. Changes are saved to the sheet straight away. Other people's changes appear within about 15 seconds.
 
-The page itself is public, but data only loads after someone enters the correct passcode.
+There is no passcode: anyone with the link can see and edit the data. Do not post the link publicly.

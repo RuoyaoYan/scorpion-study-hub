@@ -3,11 +3,10 @@
  * Stores one interview contact per row in the sheet "interviews".
  *
  * Setup: Extensions → Apps Script in your Google Sheet, paste this file,
- * change TEAM_KEY, then Deploy → New deployment → Web app
+ * then Deploy → New deployment → Web app
  * (Execute as: Me, Who has access: Anyone). Copy the /exec URL into index.html.
  */
 
-const TEAM_KEY = 'change-me';   // the passcode your team types into the page once
 const SHEET = 'interviews';
 
 function sheet_() {
@@ -42,14 +41,12 @@ function readAll_(sh) {
 }
 
 function doGet(e) {
-  if ((e.parameter.key || '') !== TEAM_KEY) return out_({ ok: false, error: 'bad key' });
   return out_({ ok: true, rows: readAll_(sheet_()) });
 }
 
 function doPost(e) {
   let body;
   try { body = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: 'bad json' }); }
-  if (body.key !== TEAM_KEY) return out_({ ok: false, error: 'bad key' });
   const id = String(body.id || '');
   if (!id) return out_({ ok: false, error: 'no id' });
 

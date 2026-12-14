@@ -44,8 +44,6 @@ main{padding:26px 0 60px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .me{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px}
 #banner{padding:12px 16px;background:var(--soft);margin-bottom:16px;display:none}
-#gate{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);padding:18px;margin-bottom:16px}
-#gate input{min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);font-size:16px;flex:1 1 200px}
 .row{background:var(--card);border-left:4px solid transparent;margin-bottom:8px}
 .row.due{border-left-color:var(--warn)}.row.done{border-left-color:var(--gf)}.row.off{opacity:.62}
 .head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:14px;align-items:center;padding:12px 14px}
@@ -118,7 +116,6 @@ dialog h3{margin:0 0 6px;font-size:22px}
   </div>
   <main class="wrap">
     <div id="banner"></div>
-    <form id="gate" hidden><label for="key">Team passcode</label><input id="key" type="password" autocomplete="off" required><button class="btn">Unlock</button></form>
     <div class="tools">
       <input type="search" id="q" placeholder="Search name, organisation, notes" aria-label="Search">
       <select id="fTrack" aria-label="Track"><option value="">All tracks</option></select>
@@ -175,7 +172,7 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 
 // Paste your Apps Script web-app URL here (ends with /exec)
 const API='PASTE_APPS_SCRIPT_URL_HERE';
-let db=null,rows=new Map(),busy=new Map(),gen=0,key=null;
+let db=null,rows=new Map(),busy=new Map(),gen=0;
 
 // --- views
 const show=()=>{const v=(location.hash||'#tracking').slice(1);const ok=['tracking','analysis','heatmap'].includes(v)?v:'tracking';
@@ -300,7 +297,7 @@ function funnel(all){
 const dlg=$('#dlg'),nf=$('#newf');
 $('#cancel').onclick=()=>dlg.close('cancel');
 nf.elements.track.innerHTML=opts(TOPT);nf.elements.owner.innerHTML=opts(OOPT);
-$('#add').onclick=()=>{if(!db){toast('Enter the team passcode first');return}nf.reset();if($('#me').value)nf.elements.owner.value=$('#me').value;dlg.showModal();nf.elements.name.focus()};
+$('#add').onclick=()=>{if(!db){toast('Still connecting to the Google Sheet');return}nf.reset();if($('#me').value)nf.elements.owner.value=$('#me').value;dlg.showModal();nf.elements.name.focus()};
 dlg.addEventListener('close',()=>{if(dlg.returnValue!=='ok')return;const name=nf.elements.name.value.trim();if(!name)return;
  const id=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).slice(0,18);
  openSet.add(id);
@@ -316,14 +313,14 @@ $('#csv').onclick=async()=>{const cols=['name','org','role','track','country','o
 // --- backend (Google Sheet via Apps Script)
 const banner=t=>{const b=$('#banner');b.textContent=t;b.style.display=t?'block':'none'};
 async function post(body){gen++;
- const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key})});
+ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
  const j=await r.json();gen++;if(!j.ok)throw new Error(j.error);setTimeout(load,1500);return j}
 let loading=false;
 async function load(first){
- if(loading||!key)return;loading=true;const g=gen;
- try{const r=await fetch(API+'?key='+encodeURIComponent(key));const j=await r.json();
-  if(!j.ok){if(j.error==='bad key'){key=null;db=null;store.set('teamKey','');$('#gate').hidden=false;banner(first?'Wrong passcode — try again.':'')}else banner('Could not load: '+j.error);return}
-  db=true;$('#gate').hidden=true;banner('');
+ if(loading||API.startsWith('PASTE'))return;loading=true;const g=gen;
+ try{const r=await fetch(API);const j=await r.json();
+  if(!j.ok){banner('Could not load: '+j.error);return}
+  db=true;banner('');
   if(g!==gen||[...busy.keys()].length)return; // a save is in flight: wait for next poll
   const coerce=v=>v==='TRUE'?true:v==='FALSE'?false:v;
   rows=new Map(j.rows.map(o=>{const d={};for(const k in o)d[k]=coerce(o[k]);d._id=String(o.id);return [d._id,d]}));render();
@@ -331,8 +328,7 @@ async function load(first){
  finally{loading=false}}
 render();
 if(API.startsWith('PASTE'))banner('Backend not connected yet: put the Apps Script URL into index.html.');
-else{key=store.get('teamKey');if(key){banner('Loading shared data…');load(true)}else $('#gate').hidden=false}
-$('#gate').onsubmit=e=>{e.preventDefault();key=$('#key').value.trim();store.set('teamKey',key);banner('Checking…');load(true)};
+else{banner('Loading shared data…');load(true)}
 setInterval(()=>{if(document.visibilityState==='visible')load()},15000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
 }
