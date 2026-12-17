@@ -1,5 +1,16 @@
 # Scorpion Venom Feasibility Study: team hub
 
+## Open the tracker
+
+**https://ruoyaoyan.github.io/scorpion-study-hub/**
+
+That is the live page. Bookmark it. It is the same link for all three of us, and it is
+the one to send to Zhuoda and Jun.
+
+Repository: https://github.com/RuoyaoYan/scorpion-study-hub
+
+Contact IDs: `b1-01`...`b1-20` are Zhuoda Li's batch, `b2-01`...`b2-20` are Ruoyao Yan's.
+
 A static page on GitHub Pages. Interview tracking data is stored in a Google Sheet through a small Apps Script backend, so all three of us see and edit the same data.
 
 ## One-time backend setup (owner)
@@ -18,4 +29,13 @@ When you change `Code.gs` later, use **Deploy → Manage deployments → Edit �
 
 Open the GitHub Pages link. Changes are saved to the sheet straight away. Other people's changes appear within about 15 seconds.
 
-There is no passcode: anyone with the link can see and edit the data. Do not post the link publicly.
+**There is no passcode: anyone with the link can read and edit all of the data.**
+
+This repository is PUBLIC, so `index.html` — and the Apps Script URL inside it — can be read by
+anyone who finds the repository. In practice the data behind the tracker is reachable by anyone
+who looks. The sheet now holds named researchers, their employers and their email addresses, and
+the interview handbook promises interviewees that their answers are treated anonymously.
+
+Do not post the link, and keep interview content out of the sheet. If the study starts recording
+what people actually said, make the repository private and put a passcode back on the backend
+first.
